@@ -43,20 +43,17 @@
 
       # Intel GPU
       "i915.enable_fbc=1"
-      "i915.enable_psr=0"
+      "i915.enable_psr=1"
       "i915.enable_guc=2"
-      "i915.enable_dc=1"
-      "i915.force_probe=*"
+      "i915.enable_dc=2"
       "i915.fastboot=1"
-
-      # DRM
-      "drm.vblankoffdelay=1"
 
       # Audio
       "snd-intel-dspcfg.dsp_driver=3"
 
       # Security
       "intel_iommu=on"
+      "iommu=pt"
 
       # Sleep
       "mem_sleep_default=s2idle"
