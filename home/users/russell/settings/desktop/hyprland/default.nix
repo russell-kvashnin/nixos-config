@@ -13,7 +13,7 @@ in {
       ./binds.nix
       ./hyprcursor.nix
       ./hypridle.nix
-      ./hyprpanel.nix
+      #./hyprpanel.nix
       ./hyprpaper.nix
       ./hyprlock.nix
       ./startup.nix
