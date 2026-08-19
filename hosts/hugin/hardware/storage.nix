@@ -10,7 +10,7 @@
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/aae4be35-a337-415a-b088-110024a359cc";
     fsType = "btrfs";
-    options = ["subvol=@" "noatime" "discard"];
+    options = ["subvol=@" "noatime"];
   };
 
   # No swap
