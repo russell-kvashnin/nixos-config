@@ -1,7 +1,7 @@
 {...}: {
   wayland.windowManager.hyprland.settings.exec-once = [
     # Network management
-    "nm-applet --indicator"
+    "nm-applet"
 
     # Bluetooth management
     "blueman-applet"
@@ -15,6 +15,6 @@
 
     # Hypr stuff
     "hypridle"
-    "hyprpanel"
+    #"hyprpanel"
   ];
 }
