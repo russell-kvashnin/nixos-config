@@ -10,6 +10,10 @@
           # Git
           eamodio.gitlens
           codezombiech.gitignore
+
+          # AI coding
+          continue.continue
+          saoudrizwan.claude-dev
         ];
 
         userSettings = {
