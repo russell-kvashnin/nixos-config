@@ -15,9 +15,10 @@
     hyprcursor
     hypridle
     hyprpaper
+    hyprmon
 
     # Multi-display setup tool
-    inputs.hyprmon.packages.${pkgs.stdenv.hostPlatform.system}.hyprmon
+    #inputs.hyprmon.packages.${pkgs.stdenv.hostPlatform.system}.hyprmon
 
     # QT
     qt5.qtwayland
@@ -27,12 +28,13 @@
   wayland.windowManager.hyprland = {
     enable = true;
     systemd.enable = true;
+    configType = "hyprlang";
   };
 
   programs.hyprlock.enable = true;
 
-  programs.hyprpanel = {
-    enable = true;
-    systemd.enable = false;
-  };
+  # programs.hyprpanel = {
+  #   enable = true;
+  #   systemd.enable = false;
+  # };
 }
