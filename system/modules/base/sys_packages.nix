@@ -25,8 +25,6 @@
     file
     tree
 
-    libnotify
-
     # FHS
     steam-run
   ];
