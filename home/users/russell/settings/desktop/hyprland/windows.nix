@@ -1,15 +1,13 @@
 {...}: {
   wayland.windowManager.hyprland.settings = {
-    windowrulev2 = [
-      # File manager
-      "float,title:^(Open File)$"
-
-      "float,class:^(org.pulseaudio.pavucontrol)$"
-
-      # JetBrains
-      "rounding 0,class:^(jetbrains-goland)$,title:^(Settings)$"
-    ];
     windowrule = [
+      # File manager
+      # "float on, match:title:^(Open File)$"
+
+      # "float on, match:class:^(org.pulseaudio.pavucontrol)$"
+
+      # # JetBrains
+      # "rounding 0, match:class:^(jetbrains-goland)$ match:title:^(Settings)$"
     ];
   };
 }
