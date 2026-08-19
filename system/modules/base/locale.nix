@@ -16,7 +16,5 @@
     };
   };
 
-  services.timesyncd.enable = true;
-
   console.keyMap = "us";
 }
