@@ -80,7 +80,6 @@ in {
         animate_mouse_windowdragging = true;
         disable_hyprland_logo = true;
         force_default_wallpaper = 0;
-        vfr = true;
       };
 
       xwayland = {
