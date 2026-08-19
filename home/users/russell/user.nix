@@ -5,7 +5,6 @@
     group = "russell";
     extraGroups = [
       "audio"
-      "docker"
       "input"
       "networkmanager"
       "video"
