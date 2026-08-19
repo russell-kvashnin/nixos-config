@@ -14,6 +14,4 @@
     pulse.enable = true;
     jack.enable = true;
   };
-
-  services.pulseaudio.extraConfig = "load-module module-native-protocol-tcp";
 }
