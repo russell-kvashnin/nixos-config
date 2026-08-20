@@ -12,7 +12,6 @@
           codezombiech.gitignore
 
           # AI coding
-          continue.continue
           saoudrizwan.claude-dev
         ];
 
