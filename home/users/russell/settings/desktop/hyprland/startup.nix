@@ -15,5 +15,8 @@
 
     # Hypr stuff
     "hypridle"
+
+    # Noctalia
+    "noctalia"
   ];
 }
