@@ -1,8 +1,4 @@
-{
-  pkgs,
-  inputs,
-  ...
-}: {
+{pkgs, ...}: {
   home.packages = with pkgs; [
     # Utils
     grim
@@ -32,9 +28,4 @@
   };
 
   programs.hyprlock.enable = true;
-
-  # programs.hyprpanel = {
-  #   enable = true;
-  #   systemd.enable = false;
-  # };
 }

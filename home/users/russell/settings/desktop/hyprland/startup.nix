@@ -15,6 +15,5 @@
 
     # Hypr stuff
     "hypridle"
-    #"hyprpanel"
   ];
 }

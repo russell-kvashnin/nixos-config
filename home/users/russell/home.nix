@@ -9,6 +9,7 @@
     ../../modules/utils/security.nix
 
     ../../modules/desktop/hyprland.nix
+    ../../modules/desktop/noctalia.nix
     ../../modules/desktop/gtk.nix
     ../../modules/desktop/notifications.nix
     ../../modules/desktop/tofi.nix

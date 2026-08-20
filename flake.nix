@@ -2,24 +2,33 @@
   description = "Russell's multi-device NixOS configuration";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs = {
+      url = "github:NixOS/nixpkgs/nixos-unstable";
+    };
 
-    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware/master";
+    };
 
     home-manager = {
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nordic-theme.url = "github:EliverLara/Nordic";
-    nordic-theme.flake = false;
+    hyprland = {
+      url = "github:hyprwm/Hyprland";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-    newaita-icons.url = "github:cbrnix/Newaita-reborn";
-    newaita-icons.flake = false;
+    niri = {
+      url = "github:epireyn/niri-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-    hyprmon.url = "github:erans/hyprmon";
-
-    hyprland.url = "github:hyprwm/Hyprland";
+    noctalia = {
+      url = "github:noctalia-dev/noctalia";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
@@ -28,8 +37,7 @@
     nixos-hardware,
     home-manager,
     hyprland,
-    nordic-theme,
-    newaita-icons,
+    noctalia,
     ...
   } @ inputs: let
     system = "x86_64-linux";
@@ -69,6 +77,8 @@
 
         modules =
           [
+            inputs.niri.nixosModules.niri
+
             {
               nixpkgs.pkgs = overlayedPkgs;
 
@@ -84,6 +94,10 @@
               home-manager = {
                 useGlobalPkgs = true;
                 useUserPackages = true;
+
+                sharedModules = [
+                  inputs.noctalia.homeModules.default
+                ];
 
                 extraSpecialArgs = {
                   inherit inputs system;
@@ -134,13 +148,19 @@
       "russell@hugin" = home-manager.lib.homeManagerConfiguration {
         pkgs = overlayedPkgs;
 
-        modules = [./home/users/russell/home.nix];
+        modules = [
+          inputs.niri.homeModules.niri
+          inputs.noctalia.homeModules.default
+
+          ./home/users/russell/home.nix
+        ];
 
         extraSpecialArgs = {
           inherit inputs;
           inherit system;
 
           hostName = "hugin";
+          profileName = "unstable";
           utilsLib = utilsLib;
           pkgs = overlayedPkgs;
         };

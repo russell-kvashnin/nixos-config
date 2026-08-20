@@ -11,6 +11,7 @@
     ../../system/modules/base/sys_packages.nix
 
     ../../system/modules/desktop/hyprland.nix
+    ../../system/modules/desktop/niri.nix
     ../../system/modules/desktop/greetd.nix
 
     ../../system/modules/development/docker.nix

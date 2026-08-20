@@ -4,5 +4,7 @@
     ./tofi.nix
 
     ./hyprland
+    ./niri
+    ./noctalia.nix
   ];
 }
