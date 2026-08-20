@@ -1,11 +1,5 @@
 {...}: {
   wayland.windowManager.hyprland.settings.exec-once = [
-    # Network management
-    "nm-applet"
-
-    # Bluetooth management
-    "blueman-applet"
-
     # Polkit
     "systemctl --user start hyprpolkitagent"
 
