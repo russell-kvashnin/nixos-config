@@ -2,16 +2,16 @@
 
 ## Project
 
-NixOS configuration flake for a single laptop (hostname: `<hostname>`).
-Nix flakes + home-manager. Target: NixOS <версия/unstable>.
+NixOS configuration flake for a Dell XPS 13 (9300) (hostname: hugin).
+Nix flakes + home-manager. Target: NixOS unstable (26.11).
 
 ## Repository layout
 
 - `flake.nix` — inputs and outputs, entry point.
-- `hosts/<hostname>/` — host config: `configuration.nix`, `hardware-configuration.nix` (`kraken` is blank for now, its ok).
+- `hosts/<hostname>/` — host config: `default.nix`, `services.nix`, `hardware/` (`kraken` is blank for now, its ok).
 - `system/modules/` — reusable system-level NixOS modules (one concern per file).
 - `home/modules/` — reusable home-manager modules (one concern per file).
-    - `home/<user>/settings/` — home-manager modules settings.
+    - `home/users/<user>/settings/` — home-manager modules settings.
 - `home/users/<user>/` — user home-manager config (user-level programs, dotfiles).
 - `overlays/` — package overlays.
 - `pkgs/` — custom packages.
@@ -37,7 +37,7 @@ Nix flakes + home-manager. Target: NixOS <версия/unstable>.
 - One module = one concern (`modules/bluetooth.nix`, not `modules/misc.nix`).
 - User-level programs go to home-manager (`home/modules`), system-level to `system/modules/`.
 - User-level modules are separated with settings (to make it reusable and customizable for each user).
-  Modules goes to `home/modules/` settings to `home/<user>/settings/`
+  Modules goes to `home/modules/` settings to `home/users/<user>/settings/`
 - Prefer options (`services.*.enable` or `programs.*.enable`) over raw `environment.systemPackages`
   when a module exists.
 - Comment non-obvious workarounds with a link to the issue.
@@ -49,6 +49,4 @@ before starting a matching task.
 
 | Skill | When to use |
 |-------|-------------|
-| add-module | adding a new system service or hardware feature |
 | add-package | installing a package (decide: system vs home-manager) |
-| update-inputs | bumping flake inputs and handling breakage |
