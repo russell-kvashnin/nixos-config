@@ -50,5 +50,6 @@ before starting a matching task.
 
 | Skill | When to use |
 |-------|-------------|
+| add-skill | creating a new agent skill from `.agents/skills/TEMPLATE.md` |
 | add-package | installing a package (decide: system vs home-manager) |
 | add-user-module-settings | adding/changing per-user settings for an already-enabled home-manager module |
