@@ -30,7 +30,7 @@ Nix flakes + home-manager. Target: NixOS unstable (26.11).
 - NEVER run `nix flake update`.
 - Do not add channels or `nix-env` usage; everything goes through the flake.
 - After complete changes in `.nix` file run `Format` command.
-- After complete task run `Validate` command.
+- After complete task run `Validate` command, if `.nix` files were changed.
 - Keep `flake.lock` changes out of unrelated commits.
 
 ## Conventions
