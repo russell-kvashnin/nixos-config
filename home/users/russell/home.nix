@@ -18,6 +18,7 @@
     ../../modules/development/git_kraken.nix
     ../../modules/development/go.nix
     ../../modules/development/jetbrains.nix
+    ../../modules/development/ai.nix
     ../../modules/development/net_tools.nix
     ../../modules/development/vscode.nix
 
