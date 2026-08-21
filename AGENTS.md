@@ -29,7 +29,8 @@ Nix flakes + home-manager. Target: NixOS unstable (26.11).
   changes manually. Stop after a successful `make cs`.
 - NEVER run `nix flake update`.
 - Do not add channels or `nix-env` usage; everything goes through the flake.
-- After complete changes in `.nix` files, run `make cs`.
+- After complete changes in `.nix` file run `Format` command.
+- After complete task run `Validate` command.
 - Keep `flake.lock` changes out of unrelated commits.
 
 ## Conventions
@@ -50,3 +51,4 @@ before starting a matching task.
 | Skill | When to use |
 |-------|-------------|
 | add-package | installing a package (decide: system vs home-manager) |
+| add-user-module-settings | adding/changing per-user settings for an already-enabled home-manager module |
