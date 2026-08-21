@@ -58,11 +58,12 @@ Check in this order, use the first that applies:
    create a new module file only for a new concern.
 4. If the program needs config (dotfiles), use the module's options
    (found via `*_info`) instead of `home.file` / raw config files.
-5. Validate:
-   - `nix flake check`
-   - `nixos-rebuild build --flake .#<hostname>`
-6. Report to the user: what was added, where, and why that location.
-   Remind that activation (`switch`) is manual.
+5. Format every changed `.nix` file: `alejandra <file>`.
+6. Validate: `make cs` — this skill always changes `.nix`, so it is
+   required. Never run `nixos-rebuild switch`, `boot`, or `test`; stop
+   after a successful `make cs`.
+7. Report to the user: what was added, where, and why that location;
+   remind that activation (`switch`) is manual.
 
 ## Anti-patterns
 
