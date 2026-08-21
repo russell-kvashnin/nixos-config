@@ -1,3 +1,11 @@
-{...}: {
-  programs.nix-ld.enable = true;
+{pkgs, ...}: {
+  programs.nix-ld = {
+    enable = true;
+
+    libraries = with pkgs; [
+      stdenv.cc.cc.lib
+      zlib
+      glibc
+    ];
+  };
 }
