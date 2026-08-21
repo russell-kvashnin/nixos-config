@@ -14,7 +14,7 @@
     ../../system/modules/desktop/niri.nix
     ../../system/modules/desktop/greetd.nix
 
-    ../../system/modules/development/docker.nix
+    ../../system/modules/development
 
     # must be installed as system module
     # @see https://github.com/NixOS/nixpkgs/issues/338380
