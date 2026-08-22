@@ -2,7 +2,7 @@
 
 ## Project
 
-NixOS configuration flake for a Dell XPS 13 (9300) (hostname: hugin).
+NixOS configuration flake for a Dell XPS 13 (9300) hiDPI 3840x2400 (hostname: hugin).
 Nix flakes + home-manager. Target: NixOS unstable (26.11).
 
 ## Repository layout
