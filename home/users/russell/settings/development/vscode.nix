@@ -12,7 +12,7 @@
           codezombiech.gitignore
 
           # AI coding
-          saoudrizwan.claude-dev
+          kilocode.kilo-code
         ];
 
         userSettings = {
