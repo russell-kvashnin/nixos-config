@@ -1,9 +1,13 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  inputs,
+  ...
+}: {
   home.packages = with pkgs; [
     # MCP servers
     mcp-nixos
 
     # CLI agents
-    kilo
+    # inputs.kilocode.packages.${pkgs.system}.default
   ];
 }

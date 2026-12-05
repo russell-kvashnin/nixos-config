@@ -29,6 +29,10 @@
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    kilocode = {
+      url = "github:Kilo-Org/kilocode";
+    };
   };
 
   outputs = {
@@ -38,6 +42,7 @@
     home-manager,
     hyprland,
     noctalia,
+    kilocode,
     ...
   } @ inputs: let
     system = "x86_64-linux";

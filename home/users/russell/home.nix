@@ -21,6 +21,7 @@
     ../../modules/development/ai.nix
     ../../modules/development/net_tools.nix
     ../../modules/development/vscode.nix
+    ../../modules/development/zed.nix
 
     ../../modules/productivity/base.nix
 

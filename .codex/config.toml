@@ -1,0 +1,2 @@
+[mcp_servers.nixos]
+command = "/etc/profiles/per-user/russell/bin/mcp-nixos"
