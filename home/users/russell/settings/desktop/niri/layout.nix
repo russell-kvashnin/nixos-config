@@ -8,8 +8,12 @@
     };
 
     layout = {
-      gaps = 8;
-      struts.top = 4;
+      gaps = 6;
+
+      struts = {
+        top = -6;
+        bottom = -4;
+      };
 
       center-focused-column = "never";
 
@@ -25,7 +29,7 @@
 
       focus-ring = {
         enable = true;
-        width = 2;
+        width = 1;
       };
 
       border = {
