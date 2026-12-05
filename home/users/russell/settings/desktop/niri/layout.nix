@@ -1,5 +1,10 @@
 {...}: {
   programs.niri.settings = {
+    input.keyboard.xkb = {
+      layout = "us,ru";
+      options = "grp:caps_toggle";
+    };
+
     layout = {
       gaps = 8;
 
