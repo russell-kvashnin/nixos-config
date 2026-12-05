@@ -27,14 +27,15 @@ One section per question, keep decisions separate (e.g. "where does it go?", "ho
 ## Steps
 Steps to achieve the goal. E.g.:
 
-Format/Validate commands MUST match the "Commands" section of AGENTS.md
-(currently: `alejandra <file>` + `make cs`). Never run commands forbidden by AGENTS.md Rules.
+For skills that change `.nix` files, include the formatting and validation
+commands from `AGENTS.md`. For Home Manager changes, include its standalone
+validation command as well. Follow the activation rules in `AGENTS.md`.
 
 1. Look up `something`
 2. Perform action `1`
 3. Perform action `n`
-4. Format code (`alejandra <file>`)
-5. Validate (`make cs`)
+4. If `.nix` files changed, format them with `alejandra <file>`
+5. If `.nix` files changed, run `make cs` and any applicable standalone validation from `AGENTS.md`
 6. Etc...
 7. Report results
 

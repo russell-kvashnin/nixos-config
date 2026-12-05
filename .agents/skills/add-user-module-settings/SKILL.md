@@ -11,12 +11,13 @@ When the user asks to configure / tweak an already-installed program for a speci
 
 ## Tools
 
-- mcp-nixos: `home_manager_search` / `home_manager_info` — exact option names of
-  home-manager programs; do NOT guess them.
+- Use the `nix` tool from `mcp-nixos` with `source = "home-manager"`. Use
+  `action = "search"` with a keyword in `query` to find options, and
+  `action = "info"` with the exact option name in `query` for details.
 - Fallback if MCP is unavailable: read the program's home-manager module source
   from the flake input and check the real option names there.
 - Format: `alejandra <file>` on every changed `.nix` file.
-- Validate: `make cs`.
+- Validate with `make cs` and the standalone Home Manager command in `AGENTS.md`.
 
 ## Decision: where does it go?
 
@@ -42,7 +43,7 @@ When the user asks to configure / tweak an already-installed program for a speci
 
 1. Identify the program's option root (`programs.<name>`,
    `wayland.windowManager.hyprland`, ...) and verify exact option names via
-   mcp-nixos.
+   the MCP results or the module source from the flake input.
 2. Find an existing settings file under `home/users/<user>/settings/`; if it
    exists, extend it there — do not touch shared modules for user-specific values.
 3. Create a missing file next to its siblings: `{...}: { programs.<name> = {...}; };`
@@ -50,8 +51,8 @@ When the user asks to configure / tweak an already-installed program for a speci
 4. Register it in that category's `default.nix` imports, keeping the order /
    grouping style of the existing entries.
 5. Format: run `alejandra <file>` on every changed `.nix` file.
-6. Validate: `make cs`. Never run `nixos-rebuild switch`, `boot`, or `test`;
-   activation (`hs`) is manual.
+6. Run `make cs`, then the standalone Home Manager validation command in
+   `AGENTS.md`. Follow its manual activation rule.
 7. Report to the user: what was added/changed, in which file, and where it is
    imported from; remind that activation is manual.
 
@@ -63,7 +64,7 @@ When the user asks to configure / tweak an already-installed program for a speci
 - Hardcoding hex colors instead of palettes from `themes/<theme>/apps/...`.
 - Creating a settings file without importing it into the category's
   `default.nix` — it is silently ignored.
-- Guessing option names without verifying via mcp-nixos.
+- Guessing option names without checking the MCP results or module source.
 
 ## Reference examples in this repo
 

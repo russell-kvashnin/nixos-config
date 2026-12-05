@@ -22,15 +22,17 @@ Nix flakes + home-manager. Target: NixOS unstable (26.11).
 
 - Validate: `make cs`
 - Format: `alejandra <file>`
+- Validate standalone Home Manager: `nix eval --raw '.#homeConfigurations."russell@hugin".activationPackage.drvPath' --no-write-lock-file`
 
 ## Rules
 
 - NEVER run `nixos-rebuild switch`, `boot`, or `test` — the user activates
-  changes manually. Stop after a successful `make cs`.
+  changes manually. Stop after the applicable validation commands succeed.
 - NEVER run `nix flake update`.
 - Do not add channels or `nix-env` usage; everything goes through the flake.
 - After complete changes in `.nix` file run `Format` command.
 - After complete task run `Validate` command, if `.nix` files were changed.
+- When changing Home Manager Nix configuration, run the standalone Home Manager validation after `make cs`.
 - Keep `flake.lock` changes out of unrelated commits.
 
 ## Conventions

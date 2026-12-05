@@ -44,9 +44,10 @@ skill's steps — just edit that `SKILL.md` directly.
 - **Decision: ... sections** — one section per real decision point the agent
   will face ("where does it go?", "how to make it", "how to check it"). Keep
   them separate; skip the section entirely if there is no genuine choice.
-- **Steps** — numbered, imperative, in execution order. Format/Validate lines
-  MUST match AGENTS.md's Commands section (`alejandra <file>`, `make cs`) and
-  never include forbidden commands (`nixos-rebuild switch`/`boot`/`test`).
+- **Steps** — numbered, imperative, in execution order. Include the formatting
+  and validation commands from AGENTS.md when the skill changes `.nix` files.
+  Include standalone validation for Home Manager changes and follow the manual
+  activation rule.
 - **Anti-patterns** — the mistakes an agent would most plausibly make here,
   each as a short bullet. At least one must be specific to this repo's layout.
 
@@ -60,9 +61,9 @@ skill's steps — just edit that `SKILL.md` directly.
    sections that have no real content for this skill.
 4. Fill **When to use** with boundaries pointing at existing skills where a
    task could be confused (one-way links are fine).
-5. Fill **Steps** so Format/Validate exactly match AGENTS.md Commands and the
-   forbidden-commands rules; end with "Report results" telling the user what
-   changed and that activation is manual if Nix config was involved.
+5. Fill **Steps** with the applicable commands from AGENTS.md. End with
+   "Report results" telling the user what changed and that activation is
+   manual if Nix config was involved.
 6. Register the skill in the Skills table of `AGENTS.md` (one row: name + a
    short "when to use").
 7. Report to the user: new file path, the chosen trigger description, and the
