@@ -6,7 +6,7 @@ in {
     "Mod+Shift+Q".action = close-window;
 
     # Лаунчер noctalia (или оставьте tofi, если он привычнее)
-    "Mod+D".action = spawn "noctalia-shell" "ipc" "call" "launcher" "toggle";
+    "Mod+D".action = spawn "noctalia" "msg" "panel-toggle" "launcher";
     "Mod+Shift+D".action = spawn "tofi-run";
 
     "Mod+X".action = quit;
@@ -16,7 +16,7 @@ in {
     # Лок через noctalia вместо hyprlock
     "Mod+Ctrl+L".action =
       spawn "sh" "-c"
-      "playerctl pause; noctalia-shell ipc call lockScreen toggle";
+      "playerctl pause; noctalia msg session lock";
 
     # Display select
     "Mod+Period".action = focus-monitor-next;

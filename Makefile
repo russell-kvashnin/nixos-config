@@ -1,5 +1,4 @@
 HOST ?= hugin
-PROFILE ?= unstable
 
 USER ?= $(shell whoami)
 
@@ -8,9 +7,9 @@ FLAKE_PATH ?= .
 GCROOTS_DIR ?= /nix/var/nix/gcroots/per-user/root
 
 .PHONY: help check-root gens status gens-clean clean-result \
-	check-syntax build test switch switch-stable protect-gen unprotect-gen update \
+	check-syntax build test switch protect-gen unprotect-gen update \
 	home-build home-switch \
-	s b t ss pg ug gc cr cs u hb hs
+	s b t pg ug gc cr cs u hb hs
 
 # ========== Helpers ==========
 help:  ## Show this help
@@ -54,36 +53,23 @@ check-syntax:  ## Validate flake syntax and configuration
 	@echo " Flake syntax is valid"
 cs: check-syntax ## Alias for check-syntax
 
-build: check-root check-syntax  ## Build the system configuration (PROFILE=unstable|stable|fallback)
-	@echo "󱌢  Building system configuration for $(HOST)-$(PROFILE)..."
-	sudo nixos-rebuild build --flake .#$(HOST)-$(PROFILE)
+build: check-root check-syntax  ## Build the system configuration
+	@echo "󱌢  Building system configuration for $(HOST)..."
+	sudo nixos-rebuild build --flake .#$(HOST)
 	@echo " Build completed successfully"
 b: build  ## Alias for build
 
-test: check-root check-syntax  ## Test configuration without permanent switch (PROFILE=unstable|stable|fallback)
-	@echo " Testing configuration for $(HOST)-$(PROFILE)..."
-	sudo nixos-rebuild test --flake .#$(HOST)-$(PROFILE)
+test: check-root check-syntax  ## Test configuration without permanent switch
+	@echo " Testing configuration for $(HOST)..."
+	sudo nixos-rebuild test --flake .#$(HOST)
 	@echo " Test completed successfully"
 t: test  ## Alias for test
 
-switch: check-root check-syntax  ## Switch to new configuration (PROFILE=unstable|stable|fallback, default: unstable)
-	@echo " Switching to new configuration for $(HOST)-$(PROFILE)..."
-	sudo nixos-rebuild switch --flake .#$(HOST)-$(PROFILE) --option keep-going true
+switch: check-root check-syntax  ## Switch to new configuration
+	@echo " Switching to new configuration for $(HOST)..."
+	sudo nixos-rebuild switch --flake .#$(HOST) --option keep-going true
 	@echo " Switch completed successfully"
 s: switch  ## Alias for switch
-
-switch-stable: check-root check-syntax  ## Switch to stable profile and protect the resulting generation from cleanup
-	@echo " Switching to stable configuration for $(HOST)..."
-	sudo nixos-rebuild switch --flake .#$(HOST)-stable --option keep-going true
-	@echo " Verifying the new generation is actually active..."
-	@label=$$(readlink /run/current-system | grep -o 'hugin-stable' || true); \
-	if [ -z "$$label" ]; then \
-		echo " WARNING: active system label does not look like a stable build, skipping protection"; \
-		exit 1; \
-	fi
-	@$(MAKE) protect-gen
-	@echo " Stable switch completed and generation protected"
-ss: switch-stable  ## Alias for switch-stable
 
 protect-gen: check-root  ## Protect current system generation from nix-collect-garbage via a GC root
 	@mkdir -p $(GCROOTS_DIR)

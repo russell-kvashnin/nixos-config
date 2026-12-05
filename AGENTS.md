@@ -3,7 +3,7 @@
 ## Project
 
 NixOS configuration flake for a Dell XPS 13 (9300) hiDPI 3840x2400 (hostname: hugin).
-Nix flakes + home-manager. Target: NixOS unstable (26.11).
+Nix flakes with NixOS 26.11 stable and Home Manager release-26.11.
 
 ## Repository layout
 
@@ -17,6 +17,18 @@ Nix flakes + home-manager. Target: NixOS unstable (26.11).
 - `pkgs/` — custom packages.
 - `lib/` — custom utility libs.
 - `.agents/` — agent skills and specs (see Skills below).
+
+## Workflow
+
+- Before making changes, inspect the relevant files and propose a plan.
+  Include the intended outcome, the changes, and how to verify them.
+- Wait for the user to approve the plan before editing files or making
+  other changes. Read-only inspection and diagnostics can run beforehand.
+- Treat approval as permission to execute the agreed plan, including its
+  verification steps. Ask again if the scope changes materially.
+- Keep the plan brief for small changes. For questions and read-only
+  reviews, proceed directly.
+- The user manages Git staging and commits. Leave the Git index unchanged.
 
 ## Commands
 
@@ -33,7 +45,6 @@ Nix flakes + home-manager. Target: NixOS unstable (26.11).
 - After complete changes in `.nix` file run `Format` command.
 - After complete task run `Validate` command, if `.nix` files were changed.
 - When changing Home Manager Nix configuration, run the standalone Home Manager validation after `make cs`.
-- Keep `flake.lock` changes out of unrelated commits.
 
 ## Conventions
 
@@ -43,6 +54,10 @@ Nix flakes + home-manager. Target: NixOS unstable (26.11).
   Modules goes to `home/modules/` settings to `home/users/<user>/settings/`
 - Prefer options (`services.*.enable` or `programs.*.enable`) over raw `environment.systemPackages`
   when a module exists.
+- Use stable `pkgs` for system modules and packages by default. Select individual
+  unstable packages explicitly through `pkgsUnstable` in the relevant module.
+- Use MCP to discover packages and options. Confirm exact names against the
+  intended Nixpkgs or Home Manager input pinned in `flake.lock`.
 - Comment non-obvious workarounds with a link to the issue.
 
 ## Skills

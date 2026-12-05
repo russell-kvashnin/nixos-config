@@ -19,9 +19,13 @@ Pass the search term or exact name as `query`.
 - NixOS packages: `source = "nixos"`, `action = "search"`, `type = "packages"`; for details use `action = "info"`, `type = "package"`.
 - NixOS options: `source = "nixos"`, `action = "search"`, `type = "options"`; for details use `action = "info"`, `type = "option"`.
 - Home Manager options: `source = "home-manager"`, `action = "search"` or `"info"`.
-- Fallback if MCP is unavailable: `nix search nixpkgs <name>` or
-  https://search.nixos.org/
-- Search in channel "26.11" to match flake inputs
+- Search channel "26.11" for stable packages, or "unstable" for an explicit
+  unstable package selection.
+- If MCP is unavailable, inspect the pinned input directly. To search packages,
+  use `nix search github:NixOS/nixpkgs/<locked-rev> <name>` with the revision of
+  `nixpkgs` or `nixpkgs-unstable` from `flake.lock`.
+- Confirm package attributes in the selected pinned Nixpkgs input and check
+  option names in the pinned module source or evaluated configuration.
 
 ## Decision: where does it go?
 
@@ -46,6 +50,10 @@ Check in this order, use the first that applies:
 3. **Plain package**: verify the exact attr via the NixOS package search,
    then `home.packages = [ pkgs.<name> ];` (user) or
    `environment.systemPackages` (system) — fallback when no module exists.
+
+Use stable `pkgs` by default. When an application needs an unstable package,
+select `pkgsUnstable.<name>` explicitly in the relevant module. Set the
+program's `package` option if available, or use the package list for a plain package.
 
 ## Steps
 

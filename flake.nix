@@ -3,6 +3,10 @@
 
   inputs = {
     nixpkgs = {
+      url = "github:NixOS/nixpkgs/nixos-26.11";
+    };
+
+    nixpkgs-unstable = {
       url = "github:NixOS/nixpkgs/nixos-unstable";
     };
 
@@ -11,7 +15,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/master";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -25,24 +29,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    noctalia = {
-      url = "github:noctalia-dev/noctalia";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     kilocode = {
       url = "github:Kilo-Org/kilocode";
     };
   };
 
   outputs = {
-    self,
     nixpkgs,
-    nixos-hardware,
+    nixpkgs-unstable,
     home-manager,
-    hyprland,
-    noctalia,
-    kilocode,
     ...
   } @ inputs: let
     system = "x86_64-linux";
@@ -62,77 +57,54 @@
 
     utilsLib = import ./lib {inherit (nixpkgs) lib;};
 
-    mkHostProfile = {
-      hostName,
-      profileName ? "unstable",
-      extraModules ? [],
-      extraSpecialArgs ? {},
-    }:
+    pkgsUnstable = import nixpkgs-unstable {
+      inherit system;
+      config.allowUnfree = true;
+    };
+
+    mkHost = hostName:
       nixpkgs.lib.nixosSystem {
         inherit system;
 
-        specialArgs =
+        specialArgs = {
+          inherit inputs hostName utilsLib pkgsUnstable;
+        };
+
+        modules = [
+          inputs.niri.nixosModules.niri
+
           {
-            inherit inputs;
-            hostName = hostName;
-            profileName = profileName;
-            utilsLib = utilsLib;
+            nixpkgs.pkgs = overlayedPkgs;
+
+            environment.systemPackages = [
+              inputs.home-manager.packages.${system}.home-manager
+            ];
           }
-          // extraSpecialArgs;
 
-        modules =
-          [
-            inputs.niri.nixosModules.niri
+          ./hosts/${hostName}
 
-            {
-              nixpkgs.pkgs = overlayedPkgs;
+          home-manager.nixosModules.home-manager
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
 
-              environment.systemPackages = [
-                inputs.home-manager.packages.${system}.home-manager
-              ];
-            }
-
-            ./hosts/${hostName}
-
-            home-manager.nixosModules.home-manager
-            {
-              home-manager = {
-                useGlobalPkgs = true;
-                useUserPackages = true;
-
-                sharedModules = [
-                  inputs.noctalia.homeModules.default
-                ];
-
-                extraSpecialArgs = {
-                  inherit inputs system;
-                  hostName = hostName;
-                  profileName = profileName;
-                  pkgs = overlayedPkgs;
-                  utilsLib = utilsLib;
-                  isNixOs = true;
-                };
-
-                backupFileExtension = "backup";
-
-                users.russell = import ./home/users/russell/home.nix;
+              extraSpecialArgs = {
+                inherit inputs system hostName utilsLib pkgsUnstable;
+                pkgs = overlayedPkgs;
+                isNixOs = true;
               };
-            }
 
-            {
-              system.nixos = {
-                label = "${hostName}-${profileName}";
-              };
-            }
-          ]
-          ++ extraModules;
-      };
+              backupFileExtension = "backup";
 
-    mkHuginProfile = profileName: extraModules:
-      mkHostProfile {
-        hostName = "hugin";
-        profileName = profileName;
-        extraModules = extraModules;
+              users.russell = import ./home/users/russell/home.nix;
+            };
+          }
+
+          {
+            system.nixos.label = hostName;
+          }
+        ];
       };
   in {
     lib = utilsLib;
@@ -141,13 +113,7 @@
 
     formatter.${system} = overlayedPkgs.alejandra;
 
-    nixosConfigurations = {
-      "hugin-unstable" = mkHuginProfile "unstable" [];
-
-      "hugin-stable" = mkHuginProfile "stable" [];
-
-      "hugin-fallback" = mkHuginProfile "fallback" [];
-    };
+    nixosConfigurations.hugin = mkHost "hugin";
 
     homeConfigurations = {
       "russell@hugin" = home-manager.lib.homeManagerConfiguration {
@@ -155,18 +121,15 @@
 
         modules = [
           inputs.niri.homeModules.niri
-          inputs.noctalia.homeModules.default
+          {programs.niri.package = overlayedPkgs.niri;}
 
           ./home/users/russell/home.nix
         ];
 
         extraSpecialArgs = {
-          inherit inputs;
-          inherit system;
+          inherit inputs system utilsLib pkgsUnstable;
 
           hostName = "hugin";
-          profileName = "unstable";
-          utilsLib = utilsLib;
           pkgs = overlayedPkgs;
         };
       };
