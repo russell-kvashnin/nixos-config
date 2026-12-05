@@ -1,5 +1,7 @@
 {...}: {
   programs.niri.settings = {
+    outputs."eDP-1".scale = 2.0;
+
     input.keyboard.xkb = {
       layout = "us,ru";
       options = "grp:caps_toggle";
@@ -7,6 +9,7 @@
 
     layout = {
       gaps = 8;
+      struts.top = 4;
 
       center-focused-column = "never";
 
