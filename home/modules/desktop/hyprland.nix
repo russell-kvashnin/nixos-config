@@ -24,7 +24,6 @@
   wayland.windowManager.hyprland = {
     enable = true;
     systemd.enable = true;
-    configType = "hyprlang";
   };
 
   programs.hyprlock.enable = true;
